@@ -1,0 +1,12 @@
+[package]
+name = "rustc-ja"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+serde = { version = "1.0.219", features = ["derive"] }
+serde_json = "1.0.140"
+regex = "0.1"
+toml = "0.9.2"
+dirs = "6.0.0"
+annotate-snippets = { git = "https://github.com/rust-lang/annotate-snippets-rs.git", rev = "b6ccd6f4ee7f979970739ef811a3ba420919c200" }

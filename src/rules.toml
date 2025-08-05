@@ -1,0 +1,270 @@
+[generic]
+rules = [
+    { regex = "For more information about this error, try `(.+?)`", template_ja = "このエラーの詳細については、`{0}` を試してください" },
+    { regex = "For more information about an error, try `(.+?)`", template_ja = "エラーの詳細については、`{0}` を試してください" },
+    { regex = "Some errors have detailed explanations: (.*)", template_ja = "いくつかのエラーにはより詳細な説明があります: {0}" },
+    { regex = "`(.+?)` on by default", template_ja = "`{0}` はデフォルトで有効です" },
+    { regex = "consider cloning the value if the performance cost is acceptable", template_ja = "パフォーマンスコストが許容できる場合は、値をクローンすることを検討してください" },
+    { regex = "you can `clone` the value and consume it, but this might not be your desired behavior", template_ja = "値を `clone` して消費することもできますが、あなたの望む動作ではない可能性があります。" },
+
+    # このへんはシンタックスエラー
+    { regex = "unexpected token: (.*)", template_ja = "予期しないトークン: {0}" },
+    { regex = "expected identifier, found keyword (.*)", template_ja = "識別子を期待しましたが、キーワード {0} が見つかりました" },
+    { regex = "expected identifier, found keyword", template_ja = "識別子を期待しましたが、キーワードが見つかりました" },
+    { regex = "extern blocks must be unsafe", template_ja = "extern ブロックは unsafe でなければいけません" },
+]
+
+# { regex = "", template_ja = ""}
+
+[E0004]
+rules = [
+    { regex = "non-exhaustive patterns: `(.+?)` not covered", template_ja = "非網羅的パターン: `{0}` がカバーされていません" },
+    { regex = "pattern `(.+?)` not covered", template_ja = "パターン `{0}` がカバーされていません" },
+    { regex = "`(.+?)` defined here", template_ja = "`{0}` はここで定義されています" },
+    { regex = "not covered", template_ja = "カバーされていません" },
+    { regex = "the matched value is of type `(.+?)`", template_ja = "一致した値は `{0}` 型です" },
+    { regex = "ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown", template_ja = "ワイルドカードまたは明示的なパターンによる match アームを追加し、考えられるすべてのケースを処理してください" },
+]
+
+[E0005]
+rules = [
+    { regex = "refutable pattern in local binding", template_ja = "ローカル変数の束縛に反証可能なパターンがあります" },
+    { regex = "pattern `(.+?)` not covered", template_ja = "パターン `{0}` がカバーされていません" },
+    { regex = '`let` bindings require an "irrefutable pattern", like a `struct` or an `enum` with only one variant', template_ja = "`let` 束縛は、`struct` や単一のバリアントを持つ `enum` のように、「反証不能なパターン」を要求します。" },
+    { regex = "for more information, visit https://doc.rust-lang.org/book/ch19-02-refutability.html", template_ja = "詳しくは、 https://doc.rust-lang.org/book/ch19-02-refutability.html (日本語版では https://doc.rust-jp.rs/book-ja/ch18-02-refutability.html) を確認してください" },
+    { regex = "the matched value is of type `(.+?)`", template_ja = "一致した値は `{0}` 型です" },
+    { regex = "you might want to use `let else` to handle the variant that isn't matched", template_ja = "`let else` 句を使用して、マッチしないバリアントに対して処理することを検討してください" },
+]
+
+[E0010]
+rules = [
+    { regex = "(allocations are|allocation) not allowed in constants", template_ja = "定数内でのアロケーションは許可されていません" },
+]
+
+[E0015]
+rules = [
+    { regex = "cannot call non-const function `(.+?)` in constants", template_ja = "非 const 関数 `{0}` を定数内で呼び出せません" },
+    { regex = "cannot call non-const method `(.*)` in constants", template_ja = "非 const メソッド `{0}` を定数内で呼び出せません" },
+    { regex = "calls in constants are limited to constant functions, tuple structs and tuple variants", template_ja = "定数での呼び出しは定数関数、タプル構造体とタプルバリアントに限定されています" },
+]
+
+[E0023]
+rules = [
+    { regex = "this pattern has (\\d+) (field|fields), but the corresponding tuple variant has (\\d+) (field|fields)", template_ja = "このパターンは{0}個のフィールドがありますが、対応するタプルバリアントには{2}個のフィールドがあります" },
+    { regex = "tuple variant has (\\d+) fields", template_ja = "タプルバリアントには{0}個のフィールドがあります" },
+    { regex = "expected (\\d+) (field|fields), found (\\d+)", template_ja = "{0}個のフィールドを期待しましたが、{2}個見つかりました" },
+    { regex = "use `_` to explicitly ignore each field", template_ja = "`_` を使用して、明示的に各フィールドを無視できます" },
+]
+
+[E0025]
+rules = [
+    { regex = "field `(.+?)` bound multiple times in the pattern", template_ja = "パターンにフィールド `{0}` が複数回束縛されています" },
+    { regex = "multiple uses of `(.+?)` in pattern", template_ja = "パターン内での `{0}` の複数回の使用" },
+    { regex = "first use of `(.+?)`", template_ja = "`{0}` の最初の使用" },
+]
+
+[E0026]
+rules = [
+    { regex = "struct `(.+?)` does not have a field named `(.+?)`", template_ja = "構造体 `{0}` にはフィールド `{1}` がありません" },
+    { regex = "struct `(.+?)` does not have this field", template_ja = "構造体 `{0}` にはこのフィールドがありません" },
+    { regex = "a field with a similar name exists", template_ja = "似た名前のフィールドが存在します" },
+]
+
+[E0027]
+rules = [
+    { regex = "pattern does not mention field `(.+?)`", template_ja = "パターンはフィールド `{0}` に言及していません" },
+    { regex = "missing field `(.+?)`", template_ja = "フィールド `{0}` が不足しています" },
+    { regex = "include the missing field in the pattern", template_ja = "パターンに不足しているフィールドを含めてください" },
+    { regex = "if you don't care about this missing field, you can explicitly ignore it", template_ja = "この不足しているフィールドを気にしなくても良いなら、明示的に無視できます" },
+    { regex = "or always ignore missing fields here", template_ja = "または、ここで常に不足しているフィールドを無視します" },
+]
+
+[E0029]
+rules = [
+    { regex = "only `char` and numeric types are allowed in range patterns", template_ja = "range パターンでは `char` と数値型のみが許可されています" },
+    { regex = "this is of type `(.+?)` but it should be `char` or numeric", template_ja = "これは `{0}` 型ですが、`char` または数値型である必要があります" },
+]
+
+[E0030]
+rules = [
+    { regex = "lower range bound must be less than or equal to upper", template_ja = "range の下限は上限と同じかそれ以下でなければいけません" },
+    { regex = "lower bound larger than upper bound", template_ja = "下限が上限より大きいです" },
+]
+
+# E0033は、エラーコードインデックスには存在するものの、サンプルコードを手元で試すと E0782 がでるのでパス
+# https://doc.rust-lang.org/error_codes/E0033.html
+[E0033]
+rules = []
+
+[E0034]
+rules = [
+    { regex = "multiple applicable items in scope", template_ja = "スコープ内に該当するアイテムが複数あります" },
+    { regex = "multiple `(.+?)` found", template_ja = "`{0}` が複数見つかりました" },
+    { regex = "candidate #(\\d+) is defined in an impl of the trait `(.+?)` for the type `(.+?)`", template_ja = "{0} 番目の候補は、型 `{2}` のトレイト `{1}` の impl で定義されています" },
+    { regex = "use fully-qualified syntax to disambiguate", template_ja = "曖昧さを解消するために、完全修飾構文を使用してください" },
+]
+
+[E0038]
+rules = [
+    { regex = "the trait `(.+?)` is not dyn compatible", template_ja = "トレイト `{0}` は dyn 互換ではありません" },
+    { regex = "`(.+?)` is not dyn compatible", template_ja = "`{0}` は dyn 互換ではありません" },
+    { regex = "for a trait to be dyn compatible it needs to allow building a vtable", template_ja = "トレイトを dyn 互換にするには、vtable を構築できる必要があります" },
+    { regex = "this trait is not dyn compatible...", template_ja = "このトレイトは dyn 互換ではありません..." },
+    { regex = "...because method `(.+?)` references the `(.+?)` type in its return type", template_ja = "...なぜなら、メソッド `{0}` が戻り値の型で `{1}` 型を参照しているためです" },
+    { regex = "consider moving `(.+?)` to another trait", template_ja = "`{0}` を別のトレイトに移動することを検討してください" },
+]
+
+[E0040]
+rules = [
+    { regex = "explicit use of destructor method", template_ja = "デスクトラクターメソッドの明示的な使用" },
+    { regex = "explicit destructor calls not allowed", template_ja = "明示的なデストラクターの呼び出しは許可されていません" },
+    { regex = "consider using `drop` function", template_ja = "`drop` 関数の使用を検討してください" },
+]
+
+[E0044]
+rules = [
+    { regex = "foreign items may not have type parameters", template_ja = "外部アイテムは型パラメータを持つことができません" },
+    { regex = "can't have type parameters", template_ja = "型パラメータを持つことができません" },
+    { regex = "replace the type parameters with concrete types like `(.+?)`", template_ja = "型パラメータを `.{0}` のような具体的な型に置き換えてください" },
+]
+
+[E0045]
+rules = [
+    { regex = "C-variadic function must have a compatible calling convention, like `C` or `cdecl`", template_ja = "C 可変長関数は、`C` または `cdecl` のような互換性のある呼び出し規約を持つ必要があります" },
+    { regex = "C-variadic function must have a compatible calling convention", template_ja = "C 可変長関数は互換性のある呼び出し規約を持つ必要があります" },
+]
+
+[E0046]
+rules = [
+    { regex = "not all trait items implemented, missing: (.*)", template_ja = "すべてのトレイトアイテムが実装されていません: {0}" },
+    { regex = "`(.+?)` from trait", template_ja = "トレイトからの `{0}`" },
+    { regex = "missing `(.+?)` in implementation", template_ja = "実装に `{0}` が不足しています" },
+    { regex = "implement the missing item: (.*)", template_ja = "不足しているアイテムを実装してください: {0}" },
+]
+
+[E0049]
+rules = [
+    { regex = "associated function `(.+?)` has (\\d+) type (parameters|parameter) but its trait declaration has (\\d+) type (parameters|parameter)", template_ja = "関連関数 `{0}` は {1} 個の型パラメーターがありますが、そのトレイト宣言には {3} 個の型パラメーターがあります" },
+    { regex = "expected (\\d+) type (parameters|parameter)", template_ja = "{0} 個の型パラメーターを期待しました" },
+    { regex = "found (\\d+) type (parameters|parameter)", template_ja = "{0} 個の型パラメーターが見つかりました" },
+]
+
+
+[E0277]
+rules = [
+    { regex = "the trait bound `(.+?)` is not satisfied", template_ja = "トレイト境界 `{0}` が満たされません" },
+    { regex = "this trait has no implementations, consider adding one", template_ja = "このトレイトに実装を追加するよう検討してください" },
+    { regex = "required by (a|this) bound in `(.+?)`", template_ja = "`{1}` の境界により要求されています" },
+    { regex = "required by a bound introduced by this call", template_ja = "この呼び出しにより境界が必要とされます" },
+    { regex = "the trait `(.+?)` is not implemented for `(.+?)`", template_ja = "トレイト `{0}` は `{1}` に対して実装されていません" },
+    { regex = "`(.+?)` doesn't implement `(.+?)`", template_ja = "`{0}` は `{1}` を実装していません" },
+    { regex = "`(.+?)` cannot be formatted with the default formatter", template_ja = "`{0}` は既定のフォーマッターでフォーマットできません" },
+    { regex = "add `(.+?)` to `(.+?)` or manually `(.*)`", template_ja = "`{1}` に `{0}` を追加するか、手動で `{2}` してください" },
+    { regex = "consider annotating `(.+?)` with `(.+?)`", template_ja = "`{0}` を `{1}` で注釈することを検討してください" },
+    { regex = "`(.+?)` cannot be formatted using `(.+?)`", template_ja = "`{0}` は `{1}` でフォーマットできません" },
+]
+
+[E0308]
+rules = [
+    { regex = "mismatched types", template_ja = "型の不一致" },
+    { regex = "expected `(.+?)`, found `(.+?)`", template_ja = "`{0}` を期待しましたが、`{1}` が見つかりました" },
+    { regex = "expected due to this", template_ja = "ここで期待されています" },
+]
+
+[E0382]
+rules = [
+    { regex = "borrow of moved value: `(.+?)`", template_ja = "移動された値の借用: `{0}`" },
+    { regex = "use of moved value: `(.+?)`", template_ja = "移動された値の使用: `{0}`" },
+    { regex = "move occurs because `(.+?)` has type `(.+?)`, which does not implement the `Copy` trait", template_ja = "`{0}` は `Copy` トレイトを実装していない `{1}` 型なので、移動が発生します" },
+    { regex = "value moved here", template_ja = "値はここで移動されました" },
+    { regex = "value borrowed here after move", template_ja = "移動後にここで借用されました" },
+    { regex = "value used here after move", template_ja = "移動後にここで使用されました" },
+]
+
+[E0425]
+rules = [
+    { regex = "cannot find value `(.+?)` in this scope", template_ja = "このスコープで値 `{0}` が見つかりません" },
+    { regex = "not found in this scope", template_ja = "このスコープで見つかりません" },
+]
+
+[E0433]
+rules = [
+    { regex = "failed to resolve: ", template_ja = "解決できません: " },
+    { regex = "use of unresolved module or unlinked crate `(.+?)`", template_ja = "未解決のモジュールまたはリンクされていないクレート `{0}` の使用" },
+]
+
+[E0499]
+rules = [
+    { regex = "cannot borrow `(.+?)` as mutable more than once at a time", template_ja = "`{0}` を可変として同時に複数回借用することはできません" },
+    { regex = "first mutable borrow occurs here", template_ja = "1回目の可変借用がここで発生しました" },
+    { regex = "second mutable borrow occurs here", template_ja = "2回目の可変借用がここで発生しました" },
+    { regex = "first borrow later used here", template_ja = "後に1回目の借用がここで使用されています" },
+]
+
+[E0502]
+rules = [
+    { regex = "cannot borrow `(.+?)` as mutable because it is also borrowed as immutable", template_ja = "不変として借用しているため、`{0}` を可変として借用できません" },
+    { regex = "immutable borrow occurs here", template_ja = "不変の借用がここで発生しています" },
+    { regex = "mutable borrow occurs here", template_ja = "可変の借用がここで発生しています" },
+    { regex = "immutable borrow later used here", template_ja = "後に不変の借用がここで使用されています" },
+]
+
+[E0507]
+rules = [
+    { regex = "cannot move out of dereference of `(.+?)`", template_ja = "`{0}` の逆参照から移動できません" },
+    { regex = "move occurs because value has type `(.+?)`, which does not implement the `Copy` trait", template_ja = "値は `Copy` トレイトを実装していない `{0}` 型なので、移動が発生します" },
+    { regex = "value moved due to this method call", template_ja = "このメソッド呼び出しにより、値が移動されました" },
+    { regex = "`(.+?)` takes ownership of the receiver `(.+?)`, which moves value", template_ja = "`{0}` はレシーバー `{1}` の所有権を取得し、値を移動します" },
+    { regex = "if `(.+?)` implemented `Clone`, you could clone the value", template_ja = "`{0}` が `Clone` を実装しているなら、値をクローンできます" },
+    { regex = "consider implementing `Clone` for this type", template_ja = "この型に `Clone` を実装することを検討してください" },
+    { regex = "you could clone this value", template_ja = "この値をクローンできます" },
+]
+
+[E0597]
+rules = [
+    { regex = "`(.+?)` does not live long enough", template_ja = "`{0}` の生存期間が足りません" },
+    { regex = "binding `(.+?)` declared here", template_ja = "束縛 `{0}` がここで宣言されました" },
+    { regex = "borrowed value does not live long enough", template_ja = "借用された値の生存期間が足りません" },
+    { regex = "`(.+?)` dropped here while still borrowed", template_ja = "借用されている `{0}` はここで破棄されます" },
+    { regex = "borrow later used here", template_ja = "後に借用がここで使用されました" },
+]
+
+[E0599]
+rules = [
+    { regex = "no method named `(.+?)` found for struct `(.+?)` in the current scope", template_ja = "現在のスコープでは、構造体 `{1}` にメソッド `{0}` が見つかりませんでした" },
+    { regex = "method `(.+?)` not found for this struct", template_ja = "この構造体にメソッド `{0}` が見つかりません" },
+    { regex = "method not found in `(.+?)`", template_ja = "`{0}` にメソッドが見つかりません" },
+]
+
+[E0601]
+rules = [
+    { regex = "`main` function not found in crate `(.+?)`", template_ja = "`{0}` クレートに `main` 関数が見つかりません" },
+    { regex = "consider adding a `main` function to `(.+?)`", template_ja = "`{0}` に `main` 関数を追加することを検討してください" },
+]
+
+
+[E0614]
+rules = [
+    { regex = "type `(.+?)` cannot be dereferenced", template_ja = "型 `{0}` を逆参照できません" },
+    { regex = "can't be dereferenced", template_ja = "逆参照できません" },
+]
+
+[E0615]
+rules = [
+    { regex = "attempted to take value of method `(.+?)` on type `(.+?)`", template_ja = "型 `{1}` のメソッド `{0}` の値を取得しようとしました" },
+    { regex = "method, not a field", template_ja = "メソッドであり、フィールドではありません" },
+    { regex = "use parentheses to call the method", template_ja = "メソッドを呼び出す場合は、カッコを使用してください" },
+]
+
+[E0616]
+rules = [
+    { regex = "field `(.+?)` of struct `(.+?)` is private", template_ja = "構造体 `{1}` のフィールド `{0}` は非公開です" },
+    { regex = "private field", template_ja = "非公開のフィールド" },
+]
+
+
+[unused_variables]
+rules = [
+    { regex = "unused variable: `(.+?)`", template_ja = "未使用の変数: `{0}`" },
+    { regex = "if this is intentional, prefix it with an underscore", template_ja = "意図的なものであれば、変数名の先頭にアンダースコアを付けてください" },
+]
